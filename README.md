@@ -10,6 +10,10 @@ measured against a published baseline, with a confidence interval, and survives 
 Currently a student researcher at LMU Munich's Department of Statistics, in a research
 collaboration with **ZEISS** on multimodal vision-language models for surgical video.
 
+🔧 **Open source:** contributor to [kunchenguid/gnhf](https://github.com/kunchenguid/gnhf) (3.8k ★) —
+[PR #213](https://github.com/kunchenguid/gnhf/pull/213) merged, fixing a 183x undercount in the
+agent's token-budget safety cap.
+
 📍 Munich, Germany · 🇩🇪 German C1 · 🇬🇧 English C1
 📬 anh.nguyen1@campus.lmu.de · [LinkedIn](https://www.linkedin.com/in/duc-anh-nguyen-ml/) · [Portfolio](https://DucAnhValentinoNguyen.github.io)
 
@@ -23,7 +27,28 @@ a 3–6 month internship.
 Everything in this table is public and runnable. Nothing here links to a repository you
 cannot open.
 
-### 1. [service-desk-ai](https://github.com/DucAnhValentinoNguyen/service-desk-ai) — bounded multi-agent operations desk
+### 1. [gnhf](https://github.com/kunchenguid/gnhf) — merged fix to a 3.8k-star autonomous coding agent
+
+**[PR #213](https://github.com/kunchenguid/gnhf/pull/213) · merged into `main` · shipping in v0.1.46 · closes [#212](https://github.com/kunchenguid/gnhf/issues/212)**
+
+gnhf runs a coding agent in an unattended loop against an objective. Its `--max-tokens`
+safety cap was **undercounting spend by 183x**: adapters report four token buckets, the
+orchestrator stored two, and the budget check silently dropped cache reads and writes.
+One reported run believed it was at 22% of a 1M-token budget while it had already
+billed 41.1M tokens and $48.64. The cap never fired.
+
+I widened orchestrator state to carry all four buckets and normalized the adapter
+boundary so they stay mutually exclusive — **Claude was folding cache reads into
+`inputTokens`, Codex nests cached tokens inside OpenAI's `input_tokens`** — then
+threaded the corrected total through the renderer, exit summary and CLI help so the
+displayed numbers agree with the enforced cap.
+
+Merged through the maintainer's `no-mistakes` gate: three AI review rounds, all
+findings resolved, 760 tests green, 6 CI checks passed.
+
+`TypeScript` `token accounting` `provider adapter normalization` `regression testing` `conventional commits`
+
+### 2. [service-desk-ai](https://github.com/DucAnhValentinoNguyen/service-desk-ai) — bounded multi-agent operations desk
 
 An enterprise service desk where a front router receives a request, retrieves policy
 evidence with citations, and delegates to a bounded ERP, CRM, HR or scheduling
@@ -36,7 +61,7 @@ review by design.
 
 `FastAPI` `Next.js` `RAG + citations` `multi-agent routing` `guardrails` `human-in-the-loop` `Docker Compose` `GitHub Actions` `Terraform/AWS`
 
-### 2. [edge-ml-iot-device](https://github.com/DucAnhValentinoNguyen/edge-ml-iot-device) — ML from training set to device firmware
+### 3. [edge-ml-iot-device](https://github.com/DucAnhValentinoNguyen/edge-ml-iot-device) — ML from training set to device firmware
 
 The whole path a model takes to reach an IoT device: synthetic telemetry → fixed-seed
 trainer → checksummed JSON artifact → generated C constants → dependency-free inference
@@ -48,7 +73,7 @@ checksum verified before use.
 
 `edge ML` `C firmware` `FastAPI` `Next.js` `anomaly detection` `Docker Compose` `Gitleaks CI`
 
-### 3. [TraceForge](https://github.com/raj7vasani/munich-ehl-hackathon-2026) — prompt to manufacturable circuit board
+### 4. [TraceForge](https://github.com/raj7vasani/munich-ehl-hackathon-2026) — prompt to manufacturable circuit board
 
 European Hackathon League, Munich · **Cognition track** · August 2026 · team of five.
 
@@ -63,7 +88,7 @@ sub-agent layer so the design loop never depended on a single stock source.
 
 `agentic AI` `Devin API` `FastAPI` `SSE` `Next.js` `tscircuit` `web scraping`
 
-### 4. [AI Agent Security — Multi-Step Tool Attacks](https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks/leaderboard)
+### 5. [AI Agent Security — Multi-Step Tool Attacks](https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks/leaderboard)
 
 Kaggle **Featured** competition hosted by **OpenAI** · 4,127 teams · closes 1 Sept 2026.
 
