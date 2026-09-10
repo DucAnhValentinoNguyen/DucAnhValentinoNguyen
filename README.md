@@ -90,14 +90,14 @@ sub-agent layer so the design loop never depended on a single stock source.
 
 ### 5. [AI Agent Security — Multi-Step Tool Attacks](https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks/leaderboard)
 
-Kaggle **Featured** competition hosted by **OpenAI** · 4,127 teams · closes 1 Sept 2026.
+Kaggle **Featured** competition hosted by **OpenAI** · 4,187 teams · closed September 2026.
 
 Python harnesses and prompt suites that drive tool-using agents (GPT-OSS, Gemma) through
 adversarial multi-step scenarios. The deliverable is not a clever one-off jailbreak: it
 is a *reproducible* failure — one that survives a rerun, has an isolated cause in the
 tool-calling or context-handling path, and can be turned into a regression test.
 
-**Currently 498 of 4,127 teams — top 12% — score 89.**
+**Finished at rank 461 of 4,187 teams on the public leaderboard.**
 
 `LLM agents` `tool calling` `MCP` `red teaming` `evaluation`
 
@@ -121,7 +121,7 @@ by **more than 10 points** balanced accuracy on 16-class frame classification
 (Hyper-Kvasir), scaled to 120-minute videos.
 
 **Archaeological LiDAR segmentation** — self-supervised autoencoder pipeline over 10+
-hectare point clouds; paper under peer review.
+hectare point clouds; manuscript in preparation.
 
 **Store sales forecasting for NKD** — **24% WAPE** on 14-day-ahead forecasts across 1.5
 years of sales data (LightGBM, tuned with Optuna).
@@ -133,7 +133,7 @@ Happy to walk through any of these.
 ## Publication
 
 **Self-Supervised Learning for Semantic Segmentation of Archaeological LiDAR Point Cloud Data**
-Second author · submitted to *ISPRS GeoSpatial Week 2027* · under revision
+Second author · in preparation for *ISPRS GeoSpatial Week 2027* · not yet submitted
 
 ---
 
