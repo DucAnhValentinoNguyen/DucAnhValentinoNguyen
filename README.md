@@ -20,9 +20,6 @@ agent's token-budget safety cap).
 📍 Munich, Germany · 🇩🇪 German C1 · 🇬🇧 English C1
 📬 anh.nguyen1@campus.lmu.de · [LinkedIn](https://www.linkedin.com/in/duc-anh-nguyen-ml/) · [Portfolio](https://DucAnhValentinoNguyen.github.io)
 
-**Available from October 2026** — up to 20 h/week as a working student, or full-time for
-a 3–6 month internship.
-
 ---
 
 ## Selected work
