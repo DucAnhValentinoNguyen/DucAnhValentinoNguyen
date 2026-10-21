@@ -10,9 +10,12 @@ measured against a published baseline, with a confidence interval, and survives 
 Currently a student researcher at LMU Munich's Department of Statistics, in a research
 collaboration with **ZEISS** on multimodal vision-language models for surgical video.
 
-🔧 **Open source:** contributor to [kunchenguid/gnhf](https://github.com/kunchenguid/gnhf) (3.8k ★) —
-[PR #213](https://github.com/kunchenguid/gnhf/pull/213) merged, fixing a 183x undercount in the
-agent's token-budget safety cap.
+🔧 **Open source:** merged fixes in two public repositories —
+[Project-MONAI/MONAI](https://github.com/Project-MONAI/MONAI) (8.7k ★;
+[PR #9117](https://github.com/Project-MONAI/MONAI/pull/9117), a collapsed minority class that
+the aggregate score could not see) and [kunchenguid/gnhf](https://github.com/kunchenguid/gnhf)
+(3.8k ★; [PR #213](https://github.com/kunchenguid/gnhf/pull/213), a 183x undercount in the
+agent's token-budget safety cap).
 
 📍 Munich, Germany · 🇩🇪 German C1 · 🇬🇧 English C1
 📬 anh.nguyen1@campus.lmu.de · [LinkedIn](https://www.linkedin.com/in/duc-anh-nguyen-ml/) · [Portfolio](https://DucAnhValentinoNguyen.github.io)
@@ -27,7 +30,26 @@ a 3–6 month internship.
 Everything in this table is public and runnable. Nothing here links to a repository you
 cannot open.
 
-### 1. [gnhf](https://github.com/kunchenguid/gnhf) — merged fix to a 3.8k-star autonomous coding agent
+### 1. [MONAI](https://github.com/Project-MONAI/MONAI) — merged fix to a metric that missed a collapsed class (8.7k stars)
+
+**[PR #9117](https://github.com/Project-MONAI/MONAI/pull/9117) · merged into `dev` on 16 October 2026 · closes [#9116](https://github.com/Project-MONAI/MONAI/issues/9116)**
+
+`EmbeddingCollapseMetric` is meant to warn when a model's embeddings lose their
+representational diversity. Its summary score ignored the one indicator that can see
+collapse confined to a single class: per-class rank was computed, returned, and then left
+out of every reduction. With `reduction="max"` — documented as the worst-case score for
+safety-critical use — a class could be **fully collapsed (`per_class_rank == 1.0`) while
+the aggregate reported a healthy embedding space.**
+
+I folded the worst per-class score into the reduction as a single term, so `max` is now
+the worst case across every indicator and `mean` keeps one vote per indicator instead of
+drifting as the number of classes grows. Four regression tests use a synthetic set with a
+healthy 200-sample majority class and a collapsed 8-sample minority class, including one
+showing that the global indicators alone miss it. Docstrings updated; 2 files, +78 / −4 lines.
+
+`Python` `PyTorch` `metric design` `regression testing`
+
+### 2. [gnhf](https://github.com/kunchenguid/gnhf) — merged fix to a 3.8k-star autonomous coding agent
 
 **[PR #213](https://github.com/kunchenguid/gnhf/pull/213) · merged into `main` · shipping in v0.1.46 · closes [#212](https://github.com/kunchenguid/gnhf/issues/212)**
 
@@ -48,7 +70,7 @@ findings resolved, 760 tests green, 6 CI checks passed.
 
 `TypeScript` `token accounting` `provider adapter normalization` `regression testing` `conventional commits`
 
-### 2. [service-desk-ai](https://github.com/DucAnhValentinoNguyen/service-desk-ai) — bounded multi-agent operations desk
+### 3. [service-desk-ai](https://github.com/DucAnhValentinoNguyen/service-desk-ai) — bounded multi-agent operations desk
 
 An enterprise service desk where a front router receives a request, retrieves policy
 evidence with citations, and delegates to a bounded ERP, CRM, HR or scheduling
@@ -61,7 +83,7 @@ review by design.
 
 `FastAPI` `Next.js` `RAG + citations` `multi-agent routing` `guardrails` `human-in-the-loop` `Docker Compose` `GitHub Actions` `Terraform/AWS`
 
-### 3. [edge-ml-iot-device](https://github.com/DucAnhValentinoNguyen/edge-ml-iot-device) — ML from training set to device firmware
+### 4. [edge-ml-iot-device](https://github.com/DucAnhValentinoNguyen/edge-ml-iot-device) — ML from training set to device firmware
 
 The whole path a model takes to reach an IoT device: synthetic telemetry → fixed-seed
 trainer → checksummed JSON artifact → generated C constants → dependency-free inference
@@ -73,7 +95,7 @@ checksum verified before use.
 
 `edge ML` `C firmware` `FastAPI` `Next.js` `anomaly detection` `Docker Compose` `Gitleaks CI`
 
-### 4. [TraceForge](https://github.com/raj7vasani/munich-ehl-hackathon-2026) — prompt to manufacturable circuit board
+### 5. [TraceForge](https://github.com/raj7vasani/munich-ehl-hackathon-2026) — prompt to manufacturable circuit board
 
 European Hackathon League, Munich · **Cognition track** · August 2026 · team of five.
 
@@ -88,7 +110,7 @@ sub-agent layer so the design loop never depended on a single stock source.
 
 `agentic AI` `Devin API` `FastAPI` `SSE` `Next.js` `tscircuit` `web scraping`
 
-### 5. [AI Agent Security — Multi-Step Tool Attacks](https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks/leaderboard)
+### 6. [AI Agent Security — Multi-Step Tool Attacks](https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks/leaderboard)
 
 Kaggle **Featured** competition hosted by **OpenAI** · 4,187 teams · closed September 2026.
 
